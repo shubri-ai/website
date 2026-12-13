@@ -1,0 +1,25 @@
+# ShubriAI
+
+> ShubriAI is a software company in Bengaluru, India. It builds focused AI applications and custom Small and Large Language Models (SLMs and LLMs), and makes Chisel 3D, a precise offline 3D CAD app for Android tablets and phones.
+
+Contact: support@shubri.ai. Website: https://shubri.ai (shubri.com and shubri.in redirect here).
+
+## Chisel 3D
+
+Chisel 3D is a solid (B-rep) 3D CAD app for Android tablets and phones, built for S Pen and touch. It is releasing on Google Play; an iOS version is planned.
+
+- Constraint-driven 2D sketching with live dimensions
+- Solid modeling: extrude, revolve, fillet, shell, holes, modelled ISO/UNC/UNF threads and fasteners
+- Measurement and inspection on the geometry
+- Layer-by-layer 3D print preview
+- Export to 3MF, STL, STEP, OBJ, GLB, PLY and DXF
+- Works offline with no account and no ads; designs are encrypted on the device
+- Free: every feature, up to 5 designs. Pro subscription: unlimited designs and password-protected backup files
+
+- [Chisel 3D privacy policy](https://shubri.ai/chisel3d/privacy): designs stay on the device; usage analytics and crash reports only with consent; purchases through the app store
+- [Chisel 3D terms of use](https://shubri.ai/chisel3d/terms)
+
+## Company
+
+- [Home](https://shubri.ai/): services (AI apps and custom SLMs/LLMs, mobile and graphics engineering, full-stack product engineering), Chisel 3D, leadership, contact
+- [Website privacy policy](https://shubri.ai/privacy)

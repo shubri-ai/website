@@ -3,6 +3,7 @@ node_modules/
 
 # Production build & test artifacts
 dist/
+dist-server/
 coverage/
 
 # Environment & local editor files

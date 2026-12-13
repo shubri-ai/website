@@ -1,6 +1,7 @@
 import { memo, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useStores } from './stores/StoreContext';
+import { metaFor } from './seo';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
@@ -20,6 +21,7 @@ function ScrollManager() {
   const { navigationStore } = useStores();
 
   useEffect(() => {
+    document.title = metaFor(pathname).title;
     const pending = navigationStore.pendingSection;
     if (pathname === '/' && pending) {
       const frame = requestAnimationFrame(() => {
