@@ -25,13 +25,12 @@ describe('ShubriAI Website Integration', () => {
     const user = userEvent.setup();
     renderApp(['/']);
 
-    // Hero + attached logo asset
-    expect(
-      screen.getByRole('heading', { name: /focused ai software/i }),
-    ).toBeInTheDocument();
+    // Hero + attached logo asset + Chisel 3D vector app icon
+    expect(screen.getByRole('heading', { name: /focused ai software/i })).toBeInTheDocument();
     expect(
       screen.getByAltText(/shubriai universal intelligence brand emblem/i),
     ).toBeInTheDocument();
+    expect(screen.getByAltText(/chisel 3d app icon/i)).toBeInTheDocument();
 
     // Filter Chisel 3D capabilities
     await user.click(screen.getByRole('tab', { name: /print & export/i }));
@@ -81,27 +80,36 @@ describe('ShubriAI Website Integration', () => {
     await user.click(screen.getByRole('button', { name: /our capabilities/i }));
   });
 
-  it('navigates between Home and /chisel3d/privacy and supports mobile menu', async () => {
+  it('supports Products dropdown, Escape closing, mobile drawer, and cross-page legal flows', async () => {
     const user = userEvent.setup();
     renderApp(['/']);
 
-    // Open mobile menu and navigate to privacy page
-    await user.click(screen.getByRole('button', { name: /open navigation menu/i }));
-    const mobileMenu = screen.getByTestId('mobile-menu');
-    await user.click(within(mobileMenu).getByRole('link', { name: /chisel 3d privacy policy/i }));
+    // Open desktop Products dropdown, test Escape closing, then navigate to Chisel 3D — Privacy
+    const productsBtn = screen.getByRole('button', { name: /products/i });
+    await user.click(productsBtn);
+    expect(screen.getByRole('menu')).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+
+    await user.click(productsBtn);
+    const menu = screen.getByRole('menu');
+    await user.click(within(menu).getByRole('menuitem', { name: /chisel 3d — privacy/i }));
 
     expect(
-      screen.getByRole('heading', { name: /chisel 3d privacy policy/i }),
+      screen.getByRole('heading', { name: /chisel 3d — privacy policy/i }),
     ).toBeInTheDocument();
+    expect(screen.getByAltText(/chisel 3d app icon/i)).toBeInTheDocument();
+    expect(screen.getByTestId('header-back-home')).toBeInTheDocument();
     expect(screen.getByText(/13 december 2026/i)).toBeInTheDocument();
     expect(screen.getByText(/eu\.i\.posthog\.com/i)).toBeInTheDocument();
     expect(screen.getAllByText(/revenuecat/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/bambu lab in lan mode/i)).toBeInTheDocument();
 
-    // Navigate from Privacy Policy to Terms of Use
+    // Navigate from Chisel 3D Privacy Policy to Terms of Use
     await user.click(screen.getByRole('link', { name: /view terms of use/i }));
     expect(
-      screen.getByRole('heading', { name: /chisel 3d terms of use/i }),
+      screen.getByRole('heading', { name: /chisel 3d — terms of use/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/5 designs in total; deleting a design does not free a slot/i),
@@ -109,24 +117,52 @@ describe('ShubriAI Website Integration', () => {
     expect(screen.getByRole('heading', { name: /11\. indemnity/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /12\. general/i })).toBeInTheDocument();
 
-    // Clicking a section nav button from /chisel3d/terms returns to Home
-    const nav = screen.getByRole('navigation', { name: /primary navigation/i });
-    await user.click(within(nav).getByRole('button', { name: 'Chisel 3D' }));
+    // Open mobile menu on legal page and verify grouped Products sub-list
+    await user.click(screen.getByRole('button', { name: /open navigation menu/i }));
+    const mobileMenu = screen.getByTestId('mobile-menu');
+    expect(within(mobileMenu).getByRole('button', { name: 'Chisel 3D' })).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: /focused ai software/i }),
+      within(mobileMenu).getByRole('link', { name: /chisel 3d — privacy/i }),
+    ).toBeInTheDocument();
+
+    // Clicking Back to Home returns to Landing Page
+    await user.click(screen.getByTestId('header-back-home'));
+    expect(screen.getByRole('heading', { name: /focused ai software/i })).toBeInTheDocument();
+  });
+
+  it('renders /privacy (ShubriAI Privacy Policy) and navigates cleanly to Chisel 3D Privacy', async () => {
+    const user = userEvent.setup();
+    renderApp(['/privacy']);
+
+    expect(
+      screen.getByRole('heading', { name: /shubriai — privacy policy/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId('header-back-home')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /overview & scope/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /information we collect/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /cookies & analytics/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /your rights & contact/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /email privacy team/i })).toHaveAttribute(
+      'href',
+      'mailto:support@shubri.ai',
+    );
+
+    await user.click(screen.getByRole('link', { name: /read chisel 3d — privacy policy/i }));
+    expect(
+      screen.getByRole('heading', { name: /chisel 3d — privacy policy/i }),
     ).toBeInTheDocument();
   });
 
-  it('renders /chisel3d/privacy and /chisel3d/terms directly and handles unknown routes with 404', () => {
+  it('renders /chisel3d/privacy, /chisel3d/terms directly and handles unknown routes with 404', () => {
     const { unmount } = renderApp(['/chisel3d/privacy']);
     expect(
-      screen.getByRole('heading', { name: /chisel 3d privacy policy/i }),
+      screen.getByRole('heading', { name: /chisel 3d — privacy policy/i }),
     ).toBeInTheDocument();
     unmount();
 
     const { unmount: unmountTerms } = renderApp(['/chisel3d/terms']);
     expect(
-      screen.getByRole('heading', { name: /chisel 3d terms of use/i }),
+      screen.getByRole('heading', { name: /chisel 3d — terms of use/i }),
     ).toBeInTheDocument();
     unmountTerms();
 

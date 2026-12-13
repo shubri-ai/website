@@ -53,7 +53,7 @@ ExpertiseCard.displayName = 'ExpertiseCard';
 
 export const ExpertiseSection = memo(function ExpertiseSection() {
   return (
-    <section id="expertise" className="border-b border-white/[0.06] py-16 sm:py-24">
+    <section id="expertise" className="scroll-mt-28 border-b border-white/[0.06] py-16 sm:py-24">
       <Container>
         <RevealOnScroll>
           <SectionHeader

@@ -152,17 +152,24 @@ export const ChiselShowcaseSection = observer(function ChiselShowcaseSection() {
   );
 
   return (
-    <section id="chisel3d" className="border-b border-white/[0.06] py-16 sm:py-24">
+    <section id="chisel-3d" className="scroll-mt-28 border-b border-white/[0.06] py-16 sm:py-24">
       <Container>
         <RevealOnScroll>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionHeader
-              eyebrow="Flagship Product"
-              eyebrowTone="violet"
-              eyebrowIcon={<Box className="h-3.5 w-3.5" aria-hidden="true" />}
-              title="Chisel 3D — Precise 3D CAD for tablets & phones."
-              description="Built for the S Pen and touch. Sketch with constraints and live dimensions, then turn sketches into solid, 3D-printable parts with extrude, revolve, fillet, shell, holes, threads, fasteners and more. Measure your parts, preview the print layer by layer, and export cleanly—completely offline, with no account and no ads."
-            />
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+              <img
+                src="/chisel-3d-app-icon.svg"
+                alt="Chisel 3D App Icon"
+                className="h-16 w-16 shrink-0 rounded-2xl border border-[#3B494C]/50 shadow-xl shadow-black/40 sm:h-20 sm:w-20"
+              />
+              <SectionHeader
+                eyebrow="Flagship Product"
+                eyebrowTone="violet"
+                eyebrowIcon={<Box className="h-3.5 w-3.5" aria-hidden="true" />}
+                title="Chisel 3D — Precise 3D CAD for tablets & phones."
+                description="Built for the S Pen and touch. Sketch with constraints and live dimensions, then turn sketches into solid, 3D-printable parts with extrude, revolve, fillet, shell, holes, threads, fasteners and more. Measure your parts, preview the print layer by layer, and export cleanly—completely offline, with no account and no ads."
+              />
+            </div>
 
             <div className="flex flex-wrap gap-3">
               <div className="inline-flex items-center gap-2 rounded-lg border border-[#22E5FF]/30 bg-white/[0.04] px-4 py-2.5 font-mono text-xs font-medium text-[#22E5FF]">

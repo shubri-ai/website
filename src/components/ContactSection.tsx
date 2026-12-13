@@ -26,7 +26,7 @@ export const ContactSection = observer(function ContactSection() {
   );
 
   return (
-    <section id="contact" className="py-16 sm:py-24">
+    <section id="contact" className="scroll-mt-28 py-16 sm:py-24">
       <Container size="narrow">
         <RevealOnScroll>
           <GlassCard className="sm:p-10">

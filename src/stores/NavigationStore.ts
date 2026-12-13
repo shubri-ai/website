@@ -1,10 +1,11 @@
 import { makeAutoObservable } from 'mobx';
 
-export type SectionId = 'home' | 'expertise' | 'chisel3d' | 'leadership' | 'contact';
+export type SectionId = 'about' | 'expertise' | 'chisel-3d' | 'leadership' | 'contact';
 
 export class NavigationStore {
   mobileMenuOpen = false;
-  activeSection: SectionId = 'home';
+  productsMenuOpen = false;
+  activeSection: SectionId = 'about';
 
   constructor() {
     makeAutoObservable(this);
@@ -18,6 +19,23 @@ export class NavigationStore {
     this.mobileMenuOpen = false;
   }
 
+  toggleProductsMenu(): void {
+    this.productsMenuOpen = !this.productsMenuOpen;
+  }
+
+  openProductsMenu(): void {
+    this.productsMenuOpen = true;
+  }
+
+  closeProductsMenu(): void {
+    this.productsMenuOpen = false;
+  }
+
+  closeAllMenus(): void {
+    this.mobileMenuOpen = false;
+    this.productsMenuOpen = false;
+  }
+
   setActiveSection(section: SectionId): void {
     this.activeSection = section;
   }
@@ -25,6 +43,7 @@ export class NavigationStore {
   navigateToSection(section: SectionId): void {
     this.activeSection = section;
     this.mobileMenuOpen = false;
+    this.productsMenuOpen = false;
     if (typeof document !== 'undefined') {
       const element = document.getElementById(section);
       if (element && typeof element.scrollIntoView === 'function') {

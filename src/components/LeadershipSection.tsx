@@ -113,7 +113,7 @@ export const LeadershipSection = observer(function LeadershipSection() {
   );
 
   return (
-    <section id="leadership" className="border-b border-white/[0.06] py-16 sm:py-24">
+    <section id="leadership" className="scroll-mt-28 border-b border-white/[0.06] py-16 sm:py-24">
       <Container>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <RevealOnScroll className="lg:col-span-5">

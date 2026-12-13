@@ -8,7 +8,6 @@ import {
   Container,
   GlassCard,
   IconContainer,
-  RevealOnScroll,
   TelemetryRow,
 } from '../design-system';
 import { ShubriLogo } from './ShubriLogo';
@@ -17,7 +16,7 @@ export const HeroSection = observer(function HeroSection() {
   const { navigationStore } = useStores();
 
   const handleExploreChisel = useCallback(() => {
-    navigationStore.navigateToSection('chisel3d');
+    navigationStore.navigateToSection('chisel-3d');
   }, [navigationStore]);
 
   const handleExploreCapabilities = useCallback(() => {
@@ -26,8 +25,8 @@ export const HeroSection = observer(function HeroSection() {
 
   return (
     <section
-      id="home"
-      className="relative overflow-hidden border-b border-white/[0.06] py-16 sm:py-24 lg:py-28"
+      id="about"
+      className="relative scroll-mt-28 overflow-hidden border-b border-white/[0.06] py-16 sm:py-24 lg:py-28"
     >
       <div
         className="pointer-events-none absolute -top-24 left-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#22E5FF]/15 via-[#6366F1]/15 to-[#A855F7]/15 blur-3xl"
@@ -36,7 +35,7 @@ export const HeroSection = observer(function HeroSection() {
 
       <Container className="relative">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <RevealOnScroll className="lg:col-span-7">
+          <div className="lg:col-span-7">
             <Badge tone="cyan">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               Universal Intelligence
@@ -85,9 +84,9 @@ export const HeroSection = observer(function HeroSection() {
                 <p className="mt-1 text-sm font-semibold text-white">Offline &amp; Private</p>
               </div>
             </div>
-          </RevealOnScroll>
+          </div>
 
-          <RevealOnScroll delay={150} className="lg:col-span-5">
+          <div className="lg:col-span-5">
             <GlassCard className="relative overflow-hidden sm:p-8">
               <div
                 className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#A855F7]/20 blur-3xl"
@@ -139,7 +138,7 @@ export const HeroSection = observer(function HeroSection() {
                 </div>
               </div>
             </GlassCard>
-          </RevealOnScroll>
+          </div>
         </div>
       </Container>
     </section>
