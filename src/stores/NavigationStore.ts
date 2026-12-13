@@ -6,6 +6,8 @@ export class NavigationStore {
   mobileMenuOpen = false;
   productsMenuOpen = false;
   activeSection: SectionId = 'about';
+  /** Section to scroll to once the home page has rendered (set when leaving another page). */
+  pendingSection: SectionId | null = null;
 
   constructor() {
     makeAutoObservable(this);
@@ -38,6 +40,10 @@ export class NavigationStore {
 
   setActiveSection(section: SectionId): void {
     this.activeSection = section;
+  }
+
+  setPendingSection(section: SectionId | null): void {
+    this.pendingSection = section;
   }
 
   navigateToSection(section: SectionId): void {

@@ -5,6 +5,7 @@ import {
   Box,
   Check,
   FileDown,
+  FileText,
   Layers,
   Lock,
   PencilRuler,
@@ -362,20 +363,43 @@ export const ChiselShowcaseSection = observer(function ChiselShowcaseSection() {
                 )}
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-4">
-                <Link
-                  to="/chisel3d/privacy"
-                  className="inline-flex items-center gap-2 text-xs font-medium text-[#22E5FF] hover:underline"
-                >
-                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                  Privacy Policy
-                </Link>
-                <Link
-                  to="/chisel3d/terms"
-                  className="inline-flex items-center gap-2 text-xs font-medium text-[#E4C5FF] hover:underline"
-                >
-                  Terms of Use
-                </Link>
+              <div
+                data-testid="chisel-legal"
+                className="mt-6 border-t border-white/[0.06] pt-5"
+              >
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#859396]">Legal</p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <Link
+                    to="/chisel3d/privacy"
+                    className="group flex items-start gap-3 rounded-lg border border-[#22E5FF]/30 bg-[#0B0E14] p-3 transition-colors hover:border-[#22E5FF]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22E5FF]"
+                  >
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#22E5FF]" aria-hidden="true" />
+                    <span className="flex flex-col">
+                      <span className="text-sm font-semibold text-white group-hover:text-[#22E5FF]">
+                        Privacy Policy
+                      </span>
+                      <span className="text-xs text-[#94A3B8]">How Chisel 3D handles your data</span>
+                    </span>
+                  </Link>
+                  <Link
+                    to="/chisel3d/terms"
+                    className="group flex items-start gap-3 rounded-lg border border-[#A855F7]/35 bg-[#0B0E14] p-3 transition-colors hover:border-[#A855F7]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7]"
+                  >
+                    <FileText className="mt-0.5 h-4 w-4 shrink-0 text-[#E4C5FF]" aria-hidden="true" />
+                    <span className="flex flex-col">
+                      <span className="text-sm font-semibold text-white group-hover:text-[#E4C5FF]">
+                        Terms of Use
+                      </span>
+                      <span className="text-xs text-[#94A3B8]">Licence, subscriptions and your rights</span>
+                    </span>
+                  </Link>
+                </div>
+                <p className="mt-3 text-xs text-[#94A3B8]">
+                  Questions:{' '}
+                  <a href="mailto:support@shubri.ai" className="text-[#22E5FF] hover:underline">
+                    support@shubri.ai
+                  </a>
+                </p>
               </div>
             </GlassCard>
           </div>
