@@ -10,7 +10,6 @@ import {
   IconContainer,
   TelemetryRow,
 } from '../design-system';
-import { ShubriLogo } from './ShubriLogo';
 
 export const HeroSection = observer(function HeroSection() {
   const { navigationStore } = useStores();
@@ -104,11 +103,6 @@ export const HeroSection = observer(function HeroSection() {
                     alt="ShubriAI Universal Intelligence brand emblem"
                     className="h-48 w-48 rounded-xl object-cover sm:h-56 sm:w-56"
                   />
-                </div>
-
-                <div className="mt-5 flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#191C22]/90 px-3.5 py-1.5 font-mono text-[11px] text-[#BAC9CC]">
-                  <ShubriLogo variant="mark" className="scale-50 -my-3 -mx-2" />
-                  <span>Vector Identity · Obsidian Telemetry</span>
                 </div>
 
                 <div className="mt-5 grid w-full grid-cols-1 gap-3 text-left sm:grid-cols-2">

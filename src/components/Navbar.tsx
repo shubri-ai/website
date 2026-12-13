@@ -1,11 +1,29 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ChevronDown, ChevronRight, Menu, Palette, X } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ChevronRight, FileText, Menu, Palette, ShieldCheck, X } from 'lucide-react';
 import { useStores } from '../stores/StoreContext';
 import type { SectionId } from '../stores/NavigationStore';
 import { Container } from '../design-system';
 import { ShubriLogo } from './ShubriLogo';
+
+// Chisel 3D legal pages, reachable from the Products menu (Stitch nav spec, 2026-12-13).
+const CHISEL_LEGAL_LINKS = [
+  {
+    to: '/chisel3d/privacy',
+    label: 'Privacy Policy',
+    caption: 'How Chisel 3D handles your data',
+    Icon: ShieldCheck,
+    iconClass: 'text-[#22E5FF]',
+  },
+  {
+    to: '/chisel3d/terms',
+    label: 'Terms of Use',
+    caption: 'Licence, subscriptions and your rights',
+    Icon: FileText,
+    iconClass: 'text-[#E4C5FF]',
+  },
+] as const;
 
 export interface NavbarProps {
   isDev?: boolean;
@@ -18,10 +36,9 @@ export const Navbar = observer(function Navbar({ isDev = import.meta.env.DEV }: 
   const productsDropdownRef = useRef<HTMLDivElement | null>(null);
 
   const isHome = location.pathname === '/';
+  const isChiselSection = isHome && navigationStore.activeSection === 'chisel-3d';
   const isProductRoute =
-    location.pathname === '/chisel3d/privacy' ||
-    location.pathname === '/chisel3d/terms' ||
-    (isHome && navigationStore.activeSection === 'chisel-3d');
+    isChiselSection || CHISEL_LEGAL_LINKS.some((link) => link.to === location.pathname);
 
   useEffect(() => {
     const handleDocumentClick = (event: MouseEvent) => {
@@ -154,7 +171,7 @@ export const Navbar = observer(function Navbar({ isDev = import.meta.env.DEV }: 
                     role="menuitem"
                     onClick={() => handleSectionClick('chisel-3d')}
                     className={`group flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22E5FF] ${
-                      isProductRoute
+                      isChiselSection
                         ? 'border-[#22E5FF]/30 bg-[#22E5FF]/10'
                         : 'border-transparent hover:border-[#22E5FF]/30 hover:bg-[#161B24]'
                     }`}
@@ -176,6 +193,38 @@ export const Navbar = observer(function Navbar({ isDev = import.meta.env.DEV }: 
                       aria-hidden="true"
                     />
                   </button>
+
+                  <div className="mx-1 my-2 border-t border-[#1E293B]" role="separator" />
+                  <p className="pb-1 pl-14 font-mono text-[11px] uppercase tracking-wider text-[#859396]">
+                    Legal
+                  </p>
+                  {CHISEL_LEGAL_LINKS.map(({ to, label, caption, Icon, iconClass }) => {
+                    const active = location.pathname === to;
+                    return (
+                      <Link
+                        key={to}
+                        to={to}
+                        role="menuitem"
+                        aria-current={active ? 'page' : undefined}
+                        onClick={handleCloseAll}
+                        className={`group flex items-start gap-3 rounded-lg py-2 pl-5 pr-3 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22E5FF] ${
+                          active ? 'bg-[#22E5FF]/10' : 'hover:bg-[#1D2026]'
+                        }`}
+                      >
+                        <Icon className={`ml-1.5 mt-0.5 h-4 w-4 shrink-0 ${iconClass}`} aria-hidden="true" />
+                        <span className="flex flex-col pl-2">
+                          <span
+                            className={`text-sm font-medium ${
+                              active ? 'text-[#22E5FF]' : 'text-[#E1E2EB] group-hover:text-[#22E5FF]'
+                            }`}
+                          >
+                            {label}
+                          </span>
+                          <span className="text-xs text-[#94A3B8]">{caption}</span>
+                        </span>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -251,21 +300,21 @@ export const Navbar = observer(function Navbar({ isDev = import.meta.env.DEV }: 
       {navigationStore.mobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="border-t border-[#3B494C]/40 bg-[#0B0E14]/95 px-6 py-4 backdrop-blur-md md:hidden"
+          className="border-t border-[#334155] bg-[#0B0E14] px-6 py-4 md:hidden"
           data-testid="mobile-menu"
         >
           <div className="flex flex-col space-y-2.5">
             <button
               type="button"
               onClick={() => handleSectionClick('about')}
-              className="rounded-lg px-3 py-2 text-left text-sm font-medium text-[#BAC9CC] transition-colors hover:bg-white/[0.05] hover:text-[#22E5FF]"
+              className="min-h-11 rounded-lg px-3 py-2 text-left text-sm font-medium text-[#BAC9CC] transition-colors hover:bg-white/[0.05] hover:text-[#22E5FF]"
             >
               About
             </button>
             <button
               type="button"
               onClick={() => handleSectionClick('expertise')}
-              className="rounded-lg px-3 py-2 text-left text-sm font-medium text-[#BAC9CC] transition-colors hover:bg-white/[0.05] hover:text-[#22E5FF]"
+              className="min-h-11 rounded-lg px-3 py-2 text-left text-sm font-medium text-[#BAC9CC] transition-colors hover:bg-white/[0.05] hover:text-[#22E5FF]"
             >
               Expertise
             </button>
@@ -274,28 +323,48 @@ export const Navbar = observer(function Navbar({ isDev = import.meta.env.DEV }: 
               <span className="font-mono text-[11px] uppercase tracking-wider text-[#859396]">
                 Products
               </span>
-              <div className="flex flex-col space-y-1.5 border-l border-[#3B494C]/50 pl-3">
-                <button
-                  type="button"
-                  onClick={() => handleSectionClick('chisel-3d')}
-                  className="py-1 text-left text-sm font-medium text-[#BAC9CC] transition-colors hover:text-[#22E5FF]"
-                >
-                  Chisel 3D
-                </button>
+              <button
+                type="button"
+                onClick={() => handleSectionClick('chisel-3d')}
+                className="flex min-h-11 items-center gap-3 rounded-lg py-1 text-left text-sm font-medium text-[#E1E2EB] transition-colors hover:text-[#22E5FF]"
+              >
+                <img
+                  src="/chisel-3d-app-icon.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-7 w-7 shrink-0 rounded-md"
+                />
+                Chisel 3D
+              </button>
+              <div className="ml-3.5 flex flex-col border-l border-[#334155] pl-4">
+                {CHISEL_LEGAL_LINKS.map(({ to, label, Icon, iconClass }) => (
+                  <Link
+                    key={to}
+                    to={to}
+                    onClick={handleCloseAll}
+                    aria-current={location.pathname === to ? 'page' : undefined}
+                    className={`flex min-h-11 items-center gap-2.5 text-sm transition-colors hover:text-[#22E5FF] ${
+                      location.pathname === to ? 'text-[#22E5FF]' : 'text-[#BAC9CC]'
+                    }`}
+                  >
+                    <Icon className={`h-4 w-4 shrink-0 ${iconClass}`} aria-hidden="true" />
+                    {label}
+                  </Link>
+                ))}
               </div>
             </div>
 
             <button
               type="button"
               onClick={() => handleSectionClick('leadership')}
-              className="rounded-lg px-3 py-2 text-left text-sm font-medium text-[#BAC9CC] transition-colors hover:bg-white/[0.05] hover:text-[#22E5FF]"
+              className="min-h-11 rounded-lg px-3 py-2 text-left text-sm font-medium text-[#BAC9CC] transition-colors hover:bg-white/[0.05] hover:text-[#22E5FF]"
             >
               Leadership
             </button>
             <button
               type="button"
               onClick={() => handleSectionClick('contact')}
-              className="rounded-lg px-3 py-2 text-left text-sm font-medium text-[#BAC9CC] transition-colors hover:bg-white/[0.05] hover:text-[#22E5FF]"
+              className="min-h-11 rounded-lg px-3 py-2 text-left text-sm font-medium text-[#BAC9CC] transition-colors hover:bg-white/[0.05] hover:text-[#22E5FF]"
             >
               Contact
             </button>
