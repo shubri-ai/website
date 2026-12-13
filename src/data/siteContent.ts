@@ -340,8 +340,8 @@ export const CHISEL_PRIVACY_SECTIONS: PrivacySection[] = [
     title: '6. Policy Updates & Contact',
     summary: 'Clear communication if anything ever changes.',
     paragraphs: [
-      'If we ever update this Privacy Policy to reflect new optional features, the updated version will be published at https://shubri.com/chisel3d/privacy with a revised effective date.',
-      'For privacy questions regarding Chisel 3D or ShubriAI, please reach out via the contact section on shubri.com.',
+      'If we ever update this Privacy Policy to reflect new optional features, the updated version will be published at https://shubri.ai/chisel3d/privacy with a revised effective date.',
+      'For privacy questions regarding Chisel 3D or ShubriAI, please reach out via the contact section on shubri.ai.',
     ],
   },
 ];

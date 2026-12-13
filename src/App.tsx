@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { ChiselPrivacyPage } from './pages/ChiselPrivacyPage';
 import { ChiselTermsPage } from './pages/ChiselTermsPage';
+import { ShubriPrivacyPage } from './pages/ShubriPrivacyPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { DesignSystemPanel } from './design-system/DesignSystemPanel';
 
@@ -19,6 +20,7 @@ export const App = memo(function App({ isDev = import.meta.env.DEV }: AppProps) 
       <div className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/privacy" element={<ShubriPrivacyPage />} />
           <Route path="/chisel3d/privacy" element={<ChiselPrivacyPage />} />
           <Route path="/chisel3d/terms" element={<ChiselTermsPage />} />
           {isDev && <Route path="/design-system" element={<DesignSystemPanel />} />}

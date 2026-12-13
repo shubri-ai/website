@@ -9,10 +9,11 @@ import { RootStore } from '../RootStore';
 import { useStores } from '../StoreContext';
 
 describe('NavigationStore', () => {
-  it('manages mobile menu state and active section navigation', () => {
+  it('manages mobile menu, products dropdown, and active section navigation', () => {
     const store = new NavigationStore();
     expect(store.mobileMenuOpen).toBe(false);
-    expect(store.activeSection).toBe('home');
+    expect(store.productsMenuOpen).toBe(false);
+    expect(store.activeSection).toBe('about');
 
     store.toggleMobileMenu();
     expect(store.mobileMenuOpen).toBe(true);
@@ -20,19 +21,36 @@ describe('NavigationStore', () => {
     store.closeMobileMenu();
     expect(store.mobileMenuOpen).toBe(false);
 
+    store.openProductsMenu();
+    expect(store.productsMenuOpen).toBe(true);
+    store.toggleProductsMenu();
+    expect(store.productsMenuOpen).toBe(false);
+    store.toggleProductsMenu();
+    expect(store.productsMenuOpen).toBe(true);
+    store.closeProductsMenu();
+    expect(store.productsMenuOpen).toBe(false);
+
+    store.toggleMobileMenu();
+    store.openProductsMenu();
+    store.closeAllMenus();
+    expect(store.mobileMenuOpen).toBe(false);
+    expect(store.productsMenuOpen).toBe(false);
+
     store.setActiveSection('expertise');
     expect(store.activeSection).toBe('expertise');
 
     const el = document.createElement('div');
-    el.id = 'chisel3d';
+    el.id = 'chisel-3d';
     const scrollSpy = vi.fn();
     el.scrollIntoView = scrollSpy;
     document.body.appendChild(el);
 
     store.toggleMobileMenu();
-    store.navigateToSection('chisel3d');
-    expect(store.activeSection).toBe('chisel3d');
+    store.openProductsMenu();
+    store.navigateToSection('chisel-3d');
+    expect(store.activeSection).toBe('chisel-3d');
     expect(store.mobileMenuOpen).toBe(false);
+    expect(store.productsMenuOpen).toBe(false);
     expect(scrollSpy).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
 
     document.body.removeChild(el);

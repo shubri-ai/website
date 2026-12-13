@@ -67,19 +67,27 @@ describe('LeadershipSection', () => {
 });
 
 describe('Footer', () => {
-  it('links to Home, Chisel 3D Privacy Policy, and Terms of Use', () => {
+  it('links to ShubriAI Privacy Policy, Chisel 3D Privacy Policy, and Chisel 3D Terms', () => {
+    const store = new RootStore();
     render(
-      <MemoryRouter>
-        <Footer />
-      </MemoryRouter>,
+      <StoreProvider store={store}>
+        <MemoryRouter>
+          <Footer />
+        </MemoryRouter>
+      </StoreProvider>,
+    );
+    expect(screen.getByRole('link', { name: /^privacy policy$/i })).toHaveAttribute(
+      'href',
+      '/privacy',
     );
     expect(screen.getByRole('link', { name: /chisel 3d privacy policy/i })).toHaveAttribute(
       'href',
       '/chisel3d/privacy',
     );
-    expect(screen.getByRole('link', { name: /chisel 3d terms of use/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /chisel 3d terms/i })).toHaveAttribute(
       'href',
       '/chisel3d/terms',
     );
+    expect(screen.getByText(/© 2026 ShubriAI\. All rights reserved\./i)).toBeInTheDocument();
   });
 });

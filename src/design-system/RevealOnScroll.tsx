@@ -45,7 +45,7 @@ export const RevealOnScroll = memo(function RevealOnScroll({
           observer.disconnect();
         }
       },
-      { threshold: TOKENS.reveal.threshold },
+      { threshold: TOKENS.reveal.threshold, rootMargin: TOKENS.reveal.rootMargin },
     );
 
     observer.observe(node);
