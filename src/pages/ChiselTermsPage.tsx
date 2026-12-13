@@ -100,8 +100,8 @@ export const ChiselTermsPage = memo(function ChiselTermsPage() {
             </code>
             ) &middot; <strong className="text-slate-200">Publisher:</strong> ShubriAI &middot;{' '}
             <strong className="text-slate-200">Contact:</strong>{' '}
-            <a href="mailto:support@shubri.com" className="text-[#22E5FF] hover:underline">
-              support@shubri.com
+            <a href="mailto:support@shubri.ai" className="text-[#22E5FF] hover:underline">
+              support@shubri.ai
             </a>
           </p>
 
@@ -413,8 +413,8 @@ export const ChiselTermsPage = memo(function ChiselTermsPage() {
               <span>
                 <strong className="text-slate-200">ShubriAI</strong> &middot; Bengaluru, India
                 &middot;{' '}
-                <a href="mailto:support@shubri.com" className="text-[#22E5FF] hover:underline">
-                  support@shubri.com
+                <a href="mailto:support@shubri.ai" className="text-[#22E5FF] hover:underline">
+                  support@shubri.ai
                 </a>
               </span>
               <div className="flex flex-wrap items-center gap-4">

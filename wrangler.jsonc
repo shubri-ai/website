@@ -1,0 +1,21 @@
+{
+  // Same Worker name as the live site, so its custom domains and history carry over.
+  "name": "shubri-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "shubri.ai", "custom_domain": true },
+    { "pattern": "www.shubri.ai", "custom_domain": true },
+    { "pattern": "shubri.com", "custom_domain": true },
+    { "pattern": "www.shubri.com", "custom_domain": true },
+    { "pattern": "shubri.in", "custom_domain": true },
+    { "pattern": "www.shubri.in", "custom_domain": true }
+  ]
+}

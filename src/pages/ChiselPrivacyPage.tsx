@@ -98,8 +98,8 @@ export const ChiselPrivacyPage = memo(function ChiselPrivacyPage() {
             </code>
             ) &middot; <strong className="text-slate-200">Publisher:</strong> ShubriAI &middot;{' '}
             <strong className="text-slate-200">Contact:</strong>{' '}
-            <a href="mailto:support@shubri.com" className="text-[#22E5FF] hover:underline">
-              support@shubri.com
+            <a href="mailto:support@shubri.ai" className="text-[#22E5FF] hover:underline">
+              support@shubri.ai
             </a>
           </p>
 
@@ -195,8 +195,8 @@ export const ChiselPrivacyPage = memo(function ChiselPrivacyPage() {
                   </li>
                   <li>
                     <strong className="text-slate-100">Privacy &amp; support email:</strong>{' '}
-                    <a href="mailto:support@shubri.com" className="text-[#22E5FF] hover:underline">
-                      support@shubri.com
+                    <a href="mailto:support@shubri.ai" className="text-[#22E5FF] hover:underline">
+                      support@shubri.ai
                     </a>
                   </li>
                 </ul>
@@ -460,8 +460,8 @@ export const ChiselPrivacyPage = memo(function ChiselPrivacyPage() {
                     <strong className="text-slate-100">Settings &gt; Privacy</strong>. To request
                     access to or deletion of any records tied to your anonymous app ID in PostHog,
                     Sentry, or RevenueCat, email{' '}
-                    <a href="mailto:support@shubri.com" className="text-[#22E5FF] hover:underline">
-                      support@shubri.com
+                    <a href="mailto:support@shubri.ai" className="text-[#22E5FF] hover:underline">
+                      support@shubri.ai
                     </a>
                     .
                   </li>
@@ -493,8 +493,8 @@ export const ChiselPrivacyPage = memo(function ChiselPrivacyPage() {
               <span>
                 <strong className="text-slate-200">ShubriAI</strong> &middot; Bengaluru, India
                 &middot;{' '}
-                <a href="mailto:support@shubri.com" className="text-[#22E5FF] hover:underline">
-                  support@shubri.com
+                <a href="mailto:support@shubri.ai" className="text-[#22E5FF] hover:underline">
+                  support@shubri.ai
                 </a>
               </span>
               <div className="flex flex-wrap items-center gap-4">
