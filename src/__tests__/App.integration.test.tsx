@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { StoreProvider } from '../stores/StoreContext';
@@ -84,7 +84,7 @@ describe('ShubriAI Website Integration', () => {
     const user = userEvent.setup();
     renderApp(['/']);
 
-    // Open desktop Products dropdown, test Escape closing, then navigate to Chisel 3D — Privacy
+    // Open desktop Products dropdown, test Escape closing; the menu has exactly one product
     const productsBtn = screen.getByRole('button', { name: /products/i });
     await user.click(productsBtn);
     expect(screen.getByRole('menu')).toBeInTheDocument();
@@ -94,7 +94,15 @@ describe('ShubriAI Website Integration', () => {
 
     await user.click(productsBtn);
     const menu = screen.getByRole('menu');
-    await user.click(within(menu).getByRole('menuitem', { name: /chisel 3d — privacy/i }));
+    const items = within(menu).getAllByRole('menuitem');
+    expect(items).toHaveLength(1);
+    expect(items[0]).toHaveTextContent(/chisel 3d/i);
+    await user.click(items[0]);
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+
+    // Privacy and Terms live inside the Chisel 3D section
+    const legal = screen.getByTestId('chisel-legal');
+    await user.click(within(legal).getByRole('link', { name: /privacy policy/i }));
 
     expect(
       screen.getByRole('heading', { name: /chisel 3d — privacy policy/i }),
@@ -121,9 +129,7 @@ describe('ShubriAI Website Integration', () => {
     await user.click(screen.getByRole('button', { name: /open navigation menu/i }));
     const mobileMenu = screen.getByTestId('mobile-menu');
     expect(within(mobileMenu).getByRole('button', { name: 'Chisel 3D' })).toBeInTheDocument();
-    expect(
-      within(mobileMenu).getByRole('link', { name: /chisel 3d — privacy/i }),
-    ).toBeInTheDocument();
+    expect(within(mobileMenu).queryByRole('link', { name: /privacy/i })).not.toBeInTheDocument();
 
     // Clicking Back to Home returns to Landing Page
     await user.click(screen.getByTestId('header-back-home'));
@@ -182,5 +188,25 @@ describe('ShubriAI Website Integration', () => {
     renderApp(['/design-system'], true);
     expect(screen.getByTestId('dev-design-system-link')).toBeInTheDocument();
     expect(screen.getByTestId('design-system-panel')).toBeInTheDocument();
+  });
+
+  it('scrolls to the top on a route change and to the chosen section when leaving a legal page', async () => {
+    const user = userEvent.setup();
+    const scrollTo = vi.mocked(window.scrollTo);
+    const scrollIntoView = vi.fn();
+    window.HTMLElement.prototype.scrollIntoView = scrollIntoView;
+    const { store } = renderApp(['/']);
+
+    scrollTo.mockClear();
+    await user.click(within(screen.getByTestId('chisel-legal')).getByRole('link', { name: /terms of use/i }));
+    expect(screen.getByRole('heading', { name: /chisel 3d — terms of use/i })).toBeInTheDocument();
+    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
+
+    await user.click(screen.getByRole('button', { name: /products/i }));
+    await user.click(within(screen.getByRole('menu')).getByRole('menuitem'));
+    await waitFor(() => expect(scrollIntoView).toHaveBeenCalled());
+    expect(store.navigationStore.activeSection).toBe('chisel-3d');
+    expect(store.navigationStore.pendingSection).toBeNull();
+    expect(scrollIntoView.mock.contexts.at(-1)).toHaveProperty('id', 'chisel-3d');
   });
 });

@@ -221,7 +221,6 @@ export const CHISEL_PLANS: ChiselPlan[] = [
 export const LEADERSHIP_STATS = [
   { label: 'Years Engineering Craft', value: '13+' },
   { label: 'Countries Worked Across', value: '4' },
-  { label: 'Academic Research', value: 'MSc · Germany' },
   { label: 'Core Focus', value: 'AI · Mobile · CAD' },
 ];
 

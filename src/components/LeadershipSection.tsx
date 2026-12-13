@@ -136,7 +136,7 @@ export const LeadershipSection = observer(function LeadershipSection() {
 
             <div className="mt-8 grid grid-cols-2 gap-4">
               {LEADERSHIP_STATS.map((stat) => (
-                <GlassCard key={stat.label} padding="sm">
+                <GlassCard key={stat.label} padding="sm" className="last:col-span-2">
                   <p className="text-xl font-bold text-shubri-gradient">{stat.value}</p>
                   <p className="mt-1 text-xs text-[#94A3B8]">{stat.label}</p>
                 </GlassCard>

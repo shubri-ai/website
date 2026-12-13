@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ChevronDown, Menu, Palette, X } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ChevronRight, Menu, Palette, X } from 'lucide-react';
 import { useStores } from '../stores/StoreContext';
 import type { SectionId } from '../stores/NavigationStore';
 import { Container } from '../design-system';
@@ -50,9 +50,11 @@ export const Navbar = observer(function Navbar({ isDev = import.meta.env.DEV }: 
   const handleSectionClick = useCallback(
     (section: SectionId) => {
       if (location.pathname !== '/') {
-        navigate('/');
+        // The section only exists once the home page renders; ScrollManager scrolls to it then.
+        navigationStore.setPendingSection(section);
         navigationStore.setActiveSection(section);
         navigationStore.closeAllMenus();
+        navigate('/');
         return;
       }
       navigationStore.navigateToSection(section);
@@ -144,45 +146,36 @@ export const Navbar = observer(function Navbar({ isDev = import.meta.env.DEV }: 
               <div
                 id="products-menu"
                 role="menu"
-                className="absolute left-0 top-full z-50 w-60 pt-3"
+                className="absolute left-0 top-full z-50 w-80 pt-3"
               >
-                <div className="glass-card flex flex-col gap-1 rounded-xl border border-[#3B494C]/60 p-2 shadow-xl">
+                <div className="flex flex-col rounded-xl border border-[#334155] bg-[#0B0E14] p-2 shadow-[0_16px_40px_rgba(0,0,0,0.6)]">
                   <button
                     type="button"
                     role="menuitem"
                     onClick={() => handleSectionClick('chisel-3d')}
-                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22E5FF] ${
-                      isHome && navigationStore.activeSection === 'chisel-3d'
-                        ? 'border border-[#22E5FF]/25 bg-[#22E5FF]/10 text-[#22E5FF]'
-                        : 'text-[#BAC9CC] hover:bg-[#272A31]/60 hover:text-white'
+                    className={`group flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22E5FF] ${
+                      isProductRoute
+                        ? 'border-[#22E5FF]/30 bg-[#22E5FF]/10'
+                        : 'border-transparent hover:border-[#22E5FF]/30 hover:bg-[#161B24]'
                     }`}
                   >
-                    <span>Chisel 3D</span>
+                    <img
+                      src="/chisel-3d-app-icon.svg"
+                      alt=""
+                      aria-hidden="true"
+                      className="h-9 w-9 shrink-0 rounded-lg"
+                    />
+                    <span className="flex min-w-0 flex-col">
+                      <span className="text-sm font-semibold text-white group-hover:text-[#22E5FF]">
+                        Chisel 3D
+                      </span>
+                      <span className="text-xs text-[#94A3B8]">Offline 3D CAD for tablets &amp; phones</span>
+                    </span>
+                    <ChevronRight
+                      className="ml-auto h-4 w-4 shrink-0 text-[#64748B] group-hover:text-[#22E5FF]"
+                      aria-hidden="true"
+                    />
                   </button>
-                  <Link
-                    to="/chisel3d/privacy"
-                    role="menuitem"
-                    onClick={handleCloseAll}
-                    className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22E5FF] ${
-                      location.pathname === '/chisel3d/privacy'
-                        ? 'border border-[#22E5FF]/25 bg-[#22E5FF]/10 text-[#22E5FF]'
-                        : 'text-[#BAC9CC] hover:bg-[#272A31]/60 hover:text-white'
-                    }`}
-                  >
-                    <span>Chisel 3D — Privacy</span>
-                  </Link>
-                  <Link
-                    to="/chisel3d/terms"
-                    role="menuitem"
-                    onClick={handleCloseAll}
-                    className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22E5FF] ${
-                      location.pathname === '/chisel3d/terms'
-                        ? 'border border-[#22E5FF]/25 bg-[#22E5FF]/10 text-[#22E5FF]'
-                        : 'text-[#BAC9CC] hover:bg-[#272A31]/60 hover:text-white'
-                    }`}
-                  >
-                    <span>Chisel 3D — Terms</span>
-                  </Link>
                 </div>
               </div>
             )}
@@ -289,28 +282,6 @@ export const Navbar = observer(function Navbar({ isDev = import.meta.env.DEV }: 
                 >
                   Chisel 3D
                 </button>
-                <Link
-                  to="/chisel3d/privacy"
-                  onClick={handleCloseAll}
-                  className={`py-1 text-sm font-medium transition-colors ${
-                    location.pathname === '/chisel3d/privacy'
-                      ? 'text-[#22E5FF]'
-                      : 'text-[#BAC9CC] hover:text-[#22E5FF]'
-                  }`}
-                >
-                  Chisel 3D — Privacy
-                </Link>
-                <Link
-                  to="/chisel3d/terms"
-                  onClick={handleCloseAll}
-                  className={`py-1 text-sm font-medium transition-colors ${
-                    location.pathname === '/chisel3d/terms'
-                      ? 'text-[#22E5FF]'
-                      : 'text-[#BAC9CC] hover:text-[#22E5FF]'
-                  }`}
-                >
-                  Chisel 3D — Terms
-                </Link>
               </div>
             </div>
 
