@@ -1,28 +1,27 @@
 name: Build, Test, and Deploy ShubriAI Website
 
+# Deploys to the Cloudflare Worker `shubri-site`, which serves shubri.ai and
+# redirects www, shubri.com and shubri.in there (see wrangler.jsonc).
+# Needs: secret CLOUDFLARE_API_TOKEN (Workers edit) and variable CLOUDFLARE_ACCOUNT_ID.
+
 on:
   push:
     branches:
       - main
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages-deploy
+  group: deploy-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  build-test-deploy:
-    name: Test, Build & Deploy to GitHub Pages
+  build-test:
+    name: Test & Build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -42,17 +41,48 @@ jobs:
       - name: Type-check and build production bundle
         run: npm run build
 
-      - name: Create SPA 404 fallback for client-side routes
-        run: cp dist/index.html dist/404.html
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload build
+        uses: actions/upload-artifact@v4
         with:
+          name: dist
+          path: dist
+          retention-days: 7
+
+  deploy:
+    name: Deploy to Cloudflare
+    needs: build-test
+    # main deploys on push; any branch can deploy by a manual run (used to verify before merge).
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://shubri.ai
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download build
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
           path: dist
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Deploy Worker and static assets
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: deploy
+
+      - name: Smoke test live site
+        run: |
+          set -e
+          for p in / /chisel3d/privacy /chisel3d/terms; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://shubri.ai$p")
+            echo "$code https://shubri.ai$p"; [ "$code" = 200 ]
+          done
+          for h in www.shubri.ai shubri.com www.shubri.com shubri.in www.shubri.in; do
+            loc=$(curl -s -o /dev/null -w '%{redirect_url}' "https://$h/chisel3d/privacy")
+            echo "$h -> $loc"; [ "$loc" = "https://shubri.ai/chisel3d/privacy" ]
+          done
