@@ -2,53 +2,141 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Obsidian Telemetry Tokens */
   --color-obsidian: #0b0e14;
-  --color-surface: #111622;
+  --color-surface: #10131a;
+  --color-surface-low: #191c22;
+  --color-surface-container: #1d2026;
+  --color-surface-high: #272a31;
+  --color-surface-highest: #32353c;
+  --color-on-surface: #e1e2eb;
+  --color-on-surface-variant: #bac9cc;
+  --color-outline: #859396;
+  --color-outline-variant: #3b494c;
   --color-cyan-neon: #22e5ff;
   --color-indigo-electric: #6366f1;
   --color-violet-vivid: #a855f7;
+  --color-error-soft: #ffb4ab;
 }
 
 @layer base {
   html {
     background-color: #0b0e14;
-    color: #f1f5f9;
+    color: #e1e2eb;
     font-family: var(--font-sans);
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    color: #ffffff;
   }
 }
 
 .bg-shubri-grid {
   background-color: #0b0e14;
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .text-shubri-gradient {
-  background: linear-gradient(110deg, #22e5ff 0%, #6366f1 52%, #c084fc 100%);
+  background: linear-gradient(110deg, #22e5ff 0%, #6366f1 52%, #a855f7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
+/* Obsidian Telemetry Glassmorphism */
 .glass-card {
-  background: linear-gradient(180deg, rgba(19, 25, 39, 0.82) 0%, rgba(12, 16, 26, 0.88) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  backdrop-filter: blur(12px);
+  background: rgba(15, 20, 30, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .glass-card-hover {
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card-hover:hover {
-  border-color: rgba(34, 229, 255, 0.35);
-  box-shadow: 0 12px 36px -16px rgba(34, 229, 255, 0.22);
+  border-color: rgba(34, 229, 255, 0.3);
+  box-shadow: 0 0 24px rgba(34, 229, 255, 0.12);
   transform: translateY(-2px);
+}
+
+/* Responsive Display & Headline Typography Scale */
+.type-display-lg {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 2.625rem;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .type-display-lg {
+    font-size: 3.5rem;
+    line-height: 4rem;
+    letter-spacing: -0.025em;
+  }
+}
+
+.type-headline-lg {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .type-headline-lg {
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Input focus glow per DESIGN.md */
+.ds-input {
+  background-color: rgba(11, 14, 20, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.5rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ds-input:focus {
+  outline: none;
+  border-color: #22e5ff;
+  box-shadow: 0 0 0 3px rgba(34, 229, 255, 0.15);
+}
+
+/* Scroll-Triggered Reveal Animations per DESIGN.md */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

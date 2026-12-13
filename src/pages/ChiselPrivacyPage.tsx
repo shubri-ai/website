@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, FileText, Lock, ShieldCheck, WifiOff } from 'lucide-react';
 
@@ -20,7 +21,7 @@ const PRIVACY_PILLS = [
   { label: 'No Ads · No AD_ID', icon: CheckCircle2 },
 ];
 
-export function ChiselPrivacyPage() {
+export const ChiselPrivacyPage = memo(function ChiselPrivacyPage() {
   return (
     <main className="py-16 sm:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -396,4 +397,6 @@ export function ChiselPrivacyPage() {
       </div>
     </main>
   );
-}
+});
+
+ChiselPrivacyPage.displayName = 'ChiselPrivacyPage';

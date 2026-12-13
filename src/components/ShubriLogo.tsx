@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { memo, useId } from 'react';
 
 export interface ShubriLogoProps {
   variant?: 'horizontal' | 'stacked' | 'mark';
@@ -6,7 +6,7 @@ export interface ShubriLogoProps {
   className?: string;
 }
 
-export function ShubriLogo({
+export const ShubriLogo = memo(function ShubriLogo({
   variant = 'horizontal',
   showTagline = false,
   className = '',
@@ -31,13 +31,13 @@ export function ShubriLogo({
       <defs>
         <linearGradient id={gradMain} x1="36" y1="40" x2="220" y2="216" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#22E5FF" />
-          <stop offset="48%" stopColor="#4F7BFF" />
-          <stop offset="100%" stopColor="#B15CFF" />
+          <stop offset="48%" stopColor="#6366F1" />
+          <stop offset="100%" stopColor="#A855F7" />
         </linearGradient>
         <linearGradient id={gradRing} x1="128" y1="24" x2="128" y2="232" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#22E5FF" stopOpacity="0.95" />
           <stop offset="50%" stopColor="#6366F1" stopOpacity="0.85" />
-          <stop offset="100%" stopColor="#C084FC" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#A855F7" stopOpacity="0.95" />
         </linearGradient>
         <radialGradient id={gradNode} cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#FFFFFF" />
@@ -131,8 +131,8 @@ export function ShubriLogo({
         </span>
         {showTagline && (
           <span
-            className={`mt-1 font-medium uppercase text-slate-400 ${
-              variant === 'stacked' ? 'text-xs tracking-[0.34em]' : 'text-[9px] tracking-[0.26em]'
+            className={`mt-1 font-mono font-medium uppercase text-[#94A3B8] ${
+              variant === 'stacked' ? 'text-xs tracking-[0.3em]' : 'text-[9px] tracking-[0.22em]'
             }`}
           >
             Universal Intelligence
@@ -141,4 +141,6 @@ export function ShubriLogo({
       </span>
     </span>
   );
-}
+});
+
+ShubriLogo.displayName = 'ShubriLogo';

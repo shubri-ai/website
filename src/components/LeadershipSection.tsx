@@ -1,10 +1,21 @@
+import { memo, useCallback } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Award, ChevronDown, ChevronUp, Globe2, GraduationCap, MapPin } from 'lucide-react';
 import { useStores } from '../stores/StoreContext';
 import {
   LEADERSHIP_STATS,
+  type LeadershipMilestone,
   type LeadershipRegion,
 } from '../data/siteContent';
+import {
+  Badge,
+  Container,
+  GlassCard,
+  IconContainer,
+  RevealOnScroll,
+  SectionHeader,
+  TOKENS,
+} from '../design-system';
 
 const REGION_FILTERS: Array<{ id: LeadershipRegion; label: string }> = [
   { id: 'all', label: 'All Regions' },
@@ -13,70 +24,150 @@ const REGION_FILTERS: Array<{ id: LeadershipRegion; label: string }> = [
   { id: 'india', label: 'India' },
 ];
 
+interface MilestoneCardProps {
+  milestone: LeadershipMilestone;
+  isExpanded: boolean;
+  index: number;
+  onToggle: (id: string) => void;
+}
+
+const MilestoneCard = memo(function MilestoneCard({
+  milestone,
+  isExpanded,
+  index,
+  onToggle,
+}: MilestoneCardProps) {
+  const handleToggle = useCallback(() => {
+    onToggle(milestone.id);
+  }, [milestone.id, onToggle]);
+
+  const delay = TOKENS.reveal.staggerMs[index % TOKENS.reveal.staggerMs.length];
+
+  return (
+    <RevealOnScroll delay={delay}>
+      <GlassCard
+        as="article"
+        interactive
+        padding="md"
+        data-testid={`milestone-${milestone.id}`}
+      >
+        <button
+          type="button"
+          onClick={handleToggle}
+          aria-expanded={isExpanded}
+          className="flex w-full items-start justify-between gap-4 text-left cursor-pointer"
+        >
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge tone="violet">{milestone.orgTag}</Badge>
+              <span className="font-mono text-xs text-[#859396]">{milestone.era}</span>
+            </div>
+            <h3 className="mt-2.5 text-base font-semibold text-white">{milestone.role}</h3>
+            <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#94A3B8]">
+              <MapPin className="h-3.5 w-3.5 text-[#22E5FF]" aria-hidden="true" />
+              {milestone.location}
+            </p>
+          </div>
+          <span className="mt-1 rounded-lg border border-[#3B494C] bg-[#272A31]/80 p-1.5 text-[#BAC9CC]">
+            {isExpanded ? (
+              <ChevronUp className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-4 w-4" aria-hidden="true" />
+            )}
+          </span>
+        </button>
+
+        <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">{milestone.summary}</p>
+
+        {isExpanded && (
+          <ul
+            className="mt-4 space-y-2 border-t border-white/[0.06] pt-3 text-xs text-[#E1E2EB]"
+            data-testid={`milestone-impact-${milestone.id}`}
+          >
+            {milestone.impact.map((point) => (
+              <li key={point} className="flex items-start gap-2">
+                <Award
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#22E5FF]"
+                  aria-hidden="true"
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </GlassCard>
+    </RevealOnScroll>
+  );
+});
+
+MilestoneCard.displayName = 'MilestoneCard';
+
 export const LeadershipSection = observer(function LeadershipSection() {
   const { profileStore } = useStores();
 
+  const handleToggleMilestone = useCallback(
+    (id: string) => {
+      profileStore.toggleMilestone(id);
+    },
+    [profileStore],
+  );
+
   return (
-    <section id="leadership" className="border-b border-slate-800/70 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-200">
-              <Globe2 className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
-              Engineering Pedigree
-            </div>
-
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Led by seasoned, international builders.
-            </h2>
-
-            <p className="mt-4 text-base leading-relaxed text-slate-300">
-              ShubriAI is founded and guided by principal-level engineering leadership with over
-              13 years of hands-on experience shipping global mobile platforms, developer SDKs,
-              and autonomous AI infrastructure across Sydney, Salzburg, Aachen, and Bengaluru.
-            </p>
+    <section id="leadership" className="border-b border-white/[0.06] py-16 sm:py-24">
+      <Container>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <RevealOnScroll className="lg:col-span-5">
+            <SectionHeader
+              eyebrow="Engineering Pedigree"
+              eyebrowIcon={<Globe2 className="h-3.5 w-3.5" aria-hidden="true" />}
+              title="Led by seasoned, international builders."
+              description="ShubriAI is founded and guided by principal-level engineering leadership with over 13 years of hands-on experience shipping global mobile platforms, developer SDKs, and autonomous AI infrastructure across Sydney, Salzburg, Aachen, and Bengaluru."
+            />
 
             <div className="mt-6 flex flex-wrap gap-2">
               {['Ex-Canva', 'Ex-BILL', 'Ex-Carl Zeiss', 'Ex-LOOP', 'RWTH Aachen MSc'].map(
                 (badge) => (
-                  <span
-                    key={badge}
-                    className="rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-1 text-xs font-medium text-slate-200"
-                  >
+                  <Badge key={badge} tone="neutral">
                     {badge}
-                  </span>
+                  </Badge>
                 ),
               )}
             </div>
 
             <div className="mt-8 grid grid-cols-2 gap-4">
               {LEADERSHIP_STATS.map((stat) => (
-                <div key={stat.label} className="glass-card rounded-xl p-4">
+                <GlassCard key={stat.label} padding="sm">
                   <p className="text-xl font-bold text-shubri-gradient">{stat.value}</p>
-                  <p className="mt-1 text-xs text-slate-400">{stat.label}</p>
-                </div>
+                  <p className="mt-1 text-xs text-[#94A3B8]">{stat.label}</p>
+                </GlassCard>
               ))}
             </div>
 
-            <div className="glass-card mt-6 rounded-xl p-4 text-xs text-slate-300">
-              <div className="flex items-center gap-2 font-semibold text-white">
-                <GraduationCap className="h-4 w-4 text-cyan-400" aria-hidden="true" />
-                Research &amp; Academic Foundations
+            <GlassCard padding="sm" className="mt-6 text-xs text-[#94A3B8]">
+              <div className="flex items-center gap-3">
+                <IconContainer size="sm" tone="cyan">
+                  <GraduationCap className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                </IconContainer>
+                <span className="font-semibold text-white">Research &amp; Academic Foundations</span>
               </div>
-              <p className="mt-2 leading-relaxed">
+              <p className="mt-3 leading-relaxed">
                 MSc in Media Informatics from RWTH Aachen University (Germany), with published
                 research on gaze-contingent rendering and multi-modal smart-optics interaction,
                 alongside a B.E. in Computer Science (Bengaluru).
               </p>
-            </div>
-          </div>
+            </GlassCard>
+          </RevealOnScroll>
 
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-[#859396]">
                 International Track Record ({profileStore.milestoneCount})
               </p>
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Filter experience by region">
+              <div
+                className="flex flex-wrap gap-2"
+                role="group"
+                aria-label="Filter experience by region"
+              >
                 {REGION_FILTERS.map((region) => {
                   const active = profileStore.selectedRegion === region.id;
                   return (
@@ -85,10 +176,10 @@ export const LeadershipSection = observer(function LeadershipSection() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => profileStore.setRegion(region.id)}
-                      className={`rounded-full px-3.5 py-1 text-xs font-medium transition cursor-pointer ${
+                      className={`rounded-full px-3.5 py-1 font-mono text-xs font-medium transition cursor-pointer ${
                         active
-                          ? 'bg-cyan-400 text-slate-950 font-semibold'
-                          : 'border border-slate-700 bg-slate-900/70 text-slate-300 hover:border-cyan-400/40 hover:text-white'
+                          ? 'bg-[#22E5FF] text-[#0B0E14] font-semibold'
+                          : 'border border-white/[0.12] bg-white/[0.04] text-[#BAC9CC] hover:border-[#22E5FF]/40 hover:text-white'
                       }`}
                     >
                       {region.label}
@@ -99,71 +190,19 @@ export const LeadershipSection = observer(function LeadershipSection() {
             </div>
 
             <div className="mt-5 space-y-4">
-              {profileStore.filteredMilestones.map((milestone) => {
-                const isExpanded = profileStore.expandedMilestoneId === milestone.id;
-                return (
-                  <article
-                    key={milestone.id}
-                    className="glass-card rounded-2xl p-5 transition"
-                    data-testid={`milestone-${milestone.id}`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => profileStore.toggleMilestone(milestone.id)}
-                      aria-expanded={isExpanded}
-                      className="flex w-full items-start justify-between gap-4 text-left cursor-pointer"
-                    >
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-md border border-purple-400/30 bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-purple-200">
-                            {milestone.orgTag}
-                          </span>
-                          <span className="text-xs text-slate-400">{milestone.era}</span>
-                        </div>
-                        <h3 className="mt-2 text-base font-semibold text-white">
-                          {milestone.role}
-                        </h3>
-                        <p className="mt-1 inline-flex items-center gap-1 text-xs text-slate-400">
-                          <MapPin className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
-                          {milestone.location}
-                        </p>
-                      </div>
-                      <span className="mt-1 rounded-lg border border-slate-800 bg-slate-900/70 p-1.5 text-slate-400">
-                        {isExpanded ? (
-                          <ChevronUp className="h-4 w-4" aria-hidden="true" />
-                        ) : (
-                          <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                        )}
-                      </span>
-                    </button>
-
-                    <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                      {milestone.summary}
-                    </p>
-
-                    {isExpanded && (
-                      <ul
-                        className="mt-4 space-y-2 border-t border-slate-800/80 pt-3 text-xs text-slate-200"
-                        data-testid={`milestone-impact-${milestone.id}`}
-                      >
-                        {milestone.impact.map((point) => (
-                          <li key={point} className="flex items-start gap-2">
-                            <Award
-                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-400"
-                              aria-hidden="true"
-                            />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </article>
-                );
-              })}
+              {profileStore.filteredMilestones.map((milestone, index) => (
+                <MilestoneCard
+                  key={milestone.id}
+                  milestone={milestone}
+                  index={index}
+                  isExpanded={profileStore.expandedMilestoneId === milestone.id}
+                  onToggle={handleToggleMilestone}
+                />
+              ))}
             </div>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 });

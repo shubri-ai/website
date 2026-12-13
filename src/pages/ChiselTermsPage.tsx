@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, FileText, Scale, ShieldCheck } from 'lucide-react';
 
@@ -22,7 +23,7 @@ const TERMS_PILLS = [
   { label: 'Cancel Any Time in Store', icon: Scale },
 ];
 
-export function ChiselTermsPage() {
+export const ChiselTermsPage = memo(function ChiselTermsPage() {
   return (
     <main className="py-16 sm:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -301,4 +302,6 @@ export function ChiselTermsPage() {
       </div>
     </main>
   );
-}
+});
+
+ChiselTermsPage.displayName = 'ChiselTermsPage';

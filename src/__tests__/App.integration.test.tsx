@@ -6,14 +6,14 @@ import { StoreProvider } from '../stores/StoreContext';
 import { RootStore } from '../stores/RootStore';
 import App from '../App';
 
-function renderApp(initialEntries: string[] = ['/']) {
+function renderApp(initialEntries: string[] = ['/'], isDev = false) {
   const store = new RootStore();
   return {
     store,
     ...render(
       <StoreProvider store={store}>
         <MemoryRouter initialEntries={initialEntries}>
-          <App />
+          <App isDev={isDev} />
         </MemoryRouter>
       </StoreProvider>,
     ),
@@ -46,7 +46,7 @@ describe('ShubriAI Website Integration', () => {
 
     // Switch plan highlight to Pro
     await user.click(screen.getByTestId('plan-card-pro'));
-    expect(screen.getByTestId('plan-card-pro').className).toContain('border-cyan-400');
+    expect(screen.getByTestId('plan-card-pro').className).toContain('border-[#22E5FF]/60');
 
     // Submit Chisel 3D waitlist with invalid then valid email
     await user.click(screen.getByRole('button', { name: /app store \(ios\)/i }));
@@ -132,5 +132,19 @@ describe('ShubriAI Website Integration', () => {
 
     renderApp(['/unknown-route']);
     expect(screen.getByRole('heading', { name: /page not found/i })).toBeInTheDocument();
+  });
+
+  it('mounts DesignSystemPanel only in dev mode and keeps it completely off in production', () => {
+    // Production mode: no DS link and /design-system falls through to 404
+    const { unmount: unmountProd } = renderApp(['/design-system'], false);
+    expect(screen.queryByTestId('design-system-panel')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('dev-design-system-link')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /page not found/i })).toBeInTheDocument();
+    unmountProd();
+
+    // Dev mode: DS link visible and /design-system renders Obsidian Telemetry panel
+    renderApp(['/design-system'], true);
+    expect(screen.getByTestId('dev-design-system-link')).toBeInTheDocument();
+    expect(screen.getByTestId('design-system-panel')).toBeInTheDocument();
   });
 });
