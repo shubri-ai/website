@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Production build & test artifacts
+dist/
+coverage/
+
+# Environment & local editor files
+.env
+.env.local
+.env.*.local
+.DS_Store
+*.log
+npm-debug.log*
