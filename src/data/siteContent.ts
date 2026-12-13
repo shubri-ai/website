@@ -81,15 +81,15 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     ],
   },
   {
-    id: 'frontend-tech',
-    title: 'Frontend & Product Systems',
-    tagline: 'Clear interfaces built to last',
+    id: 'full-stack',
+    title: 'Full-Stack Product Engineering',
+    tagline: 'From interface to infrastructure',
     description:
-      'We pair disciplined system design with modern frontend architecture—accessible component libraries, cross-platform delivery, and responsive tooling that stays out of the user’s way.',
+      'We build complete products end to end—accessible web, mobile and desktop frontends, typed APIs and backend services, data storage and cloud infrastructure—shipped through automated testing and continuous delivery.',
     highlights: [
-      'Accessible, componentized design systems',
-      'Cross-platform web & desktop architectures',
-      'Design-to-code automation & strict test coverage',
+      'Frontends on shared, accessible design systems',
+      'APIs, backend services & data pipelines',
+      'Cloud infrastructure, CI/CD & strict test coverage',
     ],
   },
 ];
@@ -271,15 +271,15 @@ export const LEADERSHIP_MILESTONES: LeadershipMilestone[] = [
   {
     id: 'ex-loop-zeiss',
     era: '2013 – 2018 · Europe',
-    role: 'Mobile, Smart Optics UX & Research',
+    role: 'Mobile, Wearables UX & Research',
     orgTag: 'Ex-LOOP New Media · Ex-Carl Zeiss Smart Optics',
-    location: 'Salzburg, Austria & Aalen / Aachen, Germany',
+    location: 'Austria & Germany',
     region: 'europe',
     summary:
-      'Five years building offline-first European media apps, RTOS smart-glasses interfaces, and graduate research at RWTH Aachen University.',
+      'Five years building offline-first European media apps, embedded wearable interfaces, and postgraduate research in human–computer interaction.',
     impact: [
-      'MSc Media Informatics, RWTH Aachen University (Germany) — thesis on multi-modal HMD & smart-glasses interaction.',
-      'Published research on gaze-contingent rendering with Carl Zeiss Smart Optics.',
+      'Postgraduate research on multi-modal interaction for head-mounted displays.',
+      'Peer-reviewed work on perception-aware rendering for wearable optics.',
       'Engineered offline-first sync architectures and bespoke animations for European media clients.',
     ],
   },

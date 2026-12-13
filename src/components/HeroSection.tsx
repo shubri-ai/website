@@ -50,7 +50,7 @@ export const HeroSection = observer(function HeroSection() {
               ShubriAI is an independent engineering startup building practical AI-driven
               applications and custom Small &amp; Large Language Models (SLMs &amp; LLMs) shaped
               around real domain needs. We combine deep craft across AI systems, native mobile
-              engineering, and modern frontend architecture—shipping tools that respect both
+              engineering, and full-stack product engineering—shipping tools that respect both
               precision and user privacy.
             </p>
 

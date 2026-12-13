@@ -121,11 +121,11 @@ export const LeadershipSection = observer(function LeadershipSection() {
               eyebrow="Engineering Pedigree"
               eyebrowIcon={<Globe2 className="h-3.5 w-3.5" aria-hidden="true" />}
               title="Led by seasoned, international builders."
-              description="ShubriAI is founded and guided by principal-level engineering leadership with over 13 years of hands-on experience shipping global mobile platforms, developer SDKs, and autonomous AI infrastructure across Sydney, Salzburg, Aachen, and Bengaluru."
+              description="ShubriAI is founded and guided by principal-level engineering leadership with over 13 years of hands-on experience shipping global mobile platforms, developer SDKs, and autonomous AI infrastructure across Australia, Europe, and India."
             />
 
             <div className="mt-6 flex flex-wrap gap-2">
-              {['Ex-Canva', 'Ex-BILL', 'Ex-Carl Zeiss', 'Ex-LOOP', 'RWTH Aachen MSc'].map(
+              {['Ex-Canva', 'Ex-BILL', 'Ex-Carl Zeiss', 'Ex-LOOP'].map(
                 (badge) => (
                   <Badge key={badge} tone="neutral">
                     {badge}
@@ -151,9 +151,9 @@ export const LeadershipSection = observer(function LeadershipSection() {
                 <span className="font-semibold text-white">Research &amp; Academic Foundations</span>
               </div>
               <p className="mt-3 leading-relaxed">
-                MSc in Media Informatics from RWTH Aachen University (Germany), with published
-                research on gaze-contingent rendering and multi-modal smart-optics interaction,
-                alongside a B.E. in Computer Science (Bengaluru).
+                Postgraduate research in human–computer interaction and real-time graphics, with
+                peer-reviewed work on wearable and multi-modal interfaces, built on an undergraduate
+                foundation in computer science.
               </p>
             </GlassCard>
           </RevealOnScroll>
