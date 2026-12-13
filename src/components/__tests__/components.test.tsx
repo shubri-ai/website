@@ -25,11 +25,11 @@ describe('ShubriLogo', () => {
 });
 
 describe('ExpertiseSection', () => {
-  it('presents AI/SLM/LLM, Mobile, and Frontend capabilities', () => {
+  it('presents AI/SLM/LLM, Mobile, and Full-Stack capabilities', () => {
     render(<ExpertiseSection />);
     expect(screen.getByText(/ai apps & custom slms \/ llms/i)).toBeInTheDocument();
     expect(screen.getByText(/mobile & graphics engineering/i)).toBeInTheDocument();
-    expect(screen.getByText(/frontend & product systems/i)).toBeInTheDocument();
+    expect(screen.getByText(/full-stack product engineering/i)).toBeInTheDocument();
   });
 });
 
@@ -46,13 +46,15 @@ describe('LeadershipSection', () => {
     expect(screen.getAllByText('Ex-Canva').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('Ex-BILL')).toBeInTheDocument();
     expect(screen.getByText('Ex-Carl Zeiss')).toBeInTheDocument();
-    expect(screen.getByText('RWTH Aachen MSc')).toBeInTheDocument();
+    // Academic background stays anonymous: no institution, degree title or home city
+    expect(screen.queryByText('RWTH Aachen MSc')).not.toBeInTheDocument();
 
     // Verify strict anonymity: no personal name, phone, or personal email rendered
     const fullText = container.textContent ?? '';
     expect(fullText).not.toMatch(/sughosh/i);
     expect(fullText).not.toMatch(/9986386667/);
     expect(fullText).not.toMatch(/k\.sughosh/i);
+    expect(fullText).not.toMatch(/rwth|aachen|media informatics|\bmsc\b|gaze-contingent|salzburg/i);
 
     // Filter by Europe and verify milestone updates
     await user.click(screen.getByRole('button', { name: 'Europe' }));
@@ -60,7 +62,7 @@ describe('LeadershipSection', () => {
     expect(screen.queryByTestId('milestone-ex-canva')).not.toBeInTheDocument();
 
     // Collapse the milestone
-    const toggleBtn = screen.getByRole('button', { name: /mobile, smart optics ux & research/i });
+    const toggleBtn = screen.getByRole('button', { name: /mobile, wearables ux & research/i });
     await user.click(toggleBtn);
     expect(screen.queryByTestId('milestone-impact-ex-loop-zeiss')).not.toBeInTheDocument();
   });

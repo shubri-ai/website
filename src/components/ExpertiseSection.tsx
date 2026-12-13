@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { BrainCircuit, CheckCircle2, LayoutGrid, Smartphone } from 'lucide-react';
+import { BrainCircuit, CheckCircle2, Layers, Smartphone } from 'lucide-react';
 import { EXPERTISE_AREAS, type ExpertiseArea } from '../data/siteContent';
 import {
   Container,
@@ -10,7 +10,7 @@ import {
   TOKENS,
 } from '../design-system';
 
-const ICONS = [BrainCircuit, Smartphone, LayoutGrid];
+const ICONS = [BrainCircuit, Smartphone, Layers];
 
 interface ExpertiseCardProps {
   area: ExpertiseArea;
@@ -58,7 +58,7 @@ export const ExpertiseSection = memo(function ExpertiseSection() {
         <RevealOnScroll>
           <SectionHeader
             eyebrow="What We Do"
-            title="Quiet craft across AI, mobile, and frontend engineering."
+            title="Quiet craft across AI, mobile, and full-stack engineering."
             description="We prefer measured engineering over hype—combining practical language-model research with years of shipping reliable mobile and web software."
           />
         </RevealOnScroll>
