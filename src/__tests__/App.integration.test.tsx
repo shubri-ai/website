@@ -94,9 +94,18 @@ describe('ShubriAI Website Integration', () => {
 
     await user.click(productsBtn);
     const menu = screen.getByRole('menu');
+    // One product, with its legal pages grouped under it
     const items = within(menu).getAllByRole('menuitem');
-    expect(items).toHaveLength(1);
+    expect(items).toHaveLength(3);
     expect(items[0]).toHaveTextContent(/chisel 3d/i);
+    expect(within(menu).getByRole('menuitem', { name: /privacy policy/i })).toHaveAttribute(
+      'href',
+      '/chisel3d/privacy',
+    );
+    expect(within(menu).getByRole('menuitem', { name: /terms of use/i })).toHaveAttribute(
+      'href',
+      '/chisel3d/terms',
+    );
     await user.click(items[0]);
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
 
@@ -129,7 +138,24 @@ describe('ShubriAI Website Integration', () => {
     await user.click(screen.getByRole('button', { name: /open navigation menu/i }));
     const mobileMenu = screen.getByTestId('mobile-menu');
     expect(within(mobileMenu).getByRole('button', { name: 'Chisel 3D' })).toBeInTheDocument();
-    expect(within(mobileMenu).queryByRole('link', { name: /privacy/i })).not.toBeInTheDocument();
+    expect(within(mobileMenu).getByRole('link', { name: /privacy policy/i })).toHaveAttribute(
+      'href',
+      '/chisel3d/privacy',
+    );
+    expect(within(mobileMenu).getByRole('link', { name: /terms of use/i })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+
+    // Products › Privacy Policy opens the policy from the terms page
+    await user.click(screen.getByRole('button', { name: /products/i }));
+    await user.click(
+      within(screen.getByRole('menu')).getByRole('menuitem', { name: /privacy policy/i }),
+    );
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /chisel 3d — privacy policy/i }),
+    ).toBeInTheDocument();
 
     // Clicking Back to Home returns to Landing Page
     await user.click(screen.getByTestId('header-back-home'));
@@ -203,7 +229,7 @@ describe('ShubriAI Website Integration', () => {
     expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
 
     await user.click(screen.getByRole('button', { name: /products/i }));
-    await user.click(within(screen.getByRole('menu')).getByRole('menuitem'));
+    await user.click(within(screen.getByRole('menu')).getByRole('menuitem', { name: /^chisel 3d/i }));
     await waitFor(() => expect(scrollIntoView).toHaveBeenCalled());
     expect(store.navigationStore.activeSection).toBe('chisel-3d');
     expect(store.navigationStore.pendingSection).toBeNull();

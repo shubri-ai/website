@@ -467,7 +467,7 @@ export const ChiselPrivacyPage = memo(function ChiselPrivacyPage() {
                   </li>
                   <li>
                     <strong className="text-slate-100">Regional rights:</strong> Depending on where
-                    you live (including the EEA, UK, or similar jurisdictions), you may have rights
+                    you live (including the UK or similar jurisdictions), you may have rights
                     to access, rectify, export, restrict, object to processing, withdraw consent, or
                     request erasure of data processed under our instructions, as well as the right
                     to lodge a complaint with your local data protection authority.
